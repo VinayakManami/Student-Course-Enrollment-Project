@@ -1,0 +1,85 @@
+# Maven
+target/
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.classpath
+*.project
+*.settings/
+.DS_Store
+Thumbs.db
+
+# Build directories
+out/
+build/
+bin/
+
+# Gradle
+.gradle/
+gradle/
+
+# STS
+.sts4-cache/
+
+# Logs
+*.log
+logs/
+
+# Application config
+application-dev.properties
+application-prod.properties
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite
+*.h2.db
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Java
+*.class
+*.ctxt
+*.jar
+*.jar.original
+*.nar
+*.tar.gz
+*.zip
+
+# Package Files
+.classpath
+.factorypath
+.c9/
+*.launch
+*.sublime-workspace
+
+# Temporary files
+*.tmp
+*.bak
+*~

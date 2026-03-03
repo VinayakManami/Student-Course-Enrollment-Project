@@ -1,0 +1,39 @@
+# Root level .gitignore to exclude build artifacts and common files
+
+# Build directories
+target/
+dist/
+build/
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Temporary
+*.tmp
+*.bak
+*~
+
+# npm lock files (optional - depends on your team preference)
+# package-lock.json
+# yarn.lock
+
+# MongoDB
+*.db
+*.sqlite

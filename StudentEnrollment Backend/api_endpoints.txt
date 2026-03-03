@@ -1,0 +1,160 @@
+# Student Enrollment System - API Endpoints
+
+## Base URL: http://localhost:8082/api
+
+## Student Endpoints
+
+### 1. Get All Students
+- **Endpoint**: `GET /students`
+- **Description**: Retrieve all students
+- **Response**: Array of Student objects
+
+### 2. Get Student by ID
+- **Endpoint**: `GET /students/{id}`
+- **Description**: Retrieve a specific student
+- **Path Parameter**: `id` (MongoDB ObjectId)
+- **Response**: Student object
+
+### 3. Add New Student
+- **Endpoint**: `POST /students`
+- **Description**: Create a new student
+- **Request Body**:
+```json
+{
+  "registrationNumber": "STU001",
+  "studentName": "John Doe",
+  "email": "john@example.com",
+  "phone": "9876543210"
+}
+```
+- **Response**: Created Student object with ID
+
+### 4. Update Student
+- **Endpoint**: `PUT /students/{id}`
+- **Description**: Update student information
+- **Path Parameter**: `id` (MongoDB ObjectId)
+- **Request Body**: Student fields to update
+- **Response**: Updated Student object
+
+### 5. Delete Student
+- **Endpoint**: `DELETE /students/{id}`
+- **Description**: Delete a student
+- **Path Parameter**: `id` (MongoDB ObjectId)
+- **Response**: Success message
+
+## Course Endpoints
+
+### 1. Get All Courses
+- **Endpoint**: `GET /courses`
+- **Description**: Retrieve all courses
+- **Response**: Array of Course objects
+
+### 2. Get Available Courses
+- **Endpoint**: `GET /courses/available`
+- **Description**: Retrieve only courses with available seats
+- **Response**: Array of available Course objects
+
+### 3. Get Course by ID
+- **Endpoint**: `GET /courses/{id}`
+- **Description**: Retrieve a specific course
+- **Path Parameter**: `id` (MongoDB ObjectId)
+- **Response**: Course object
+
+### 4. Add New Course
+- **Endpoint**: `POST /courses`
+- **Description**: Create a new course
+- **Request Body**:
+```json
+{
+  "courseCode": "CS101",
+  "courseName": "Introduction to Computer Science",
+  "capacity": 30,
+  "instructor": "Dr. Smith"
+}
+```
+- **Response**: Created Course object
+
+### 5. Update Course
+- **Endpoint**: `PUT /courses/{id}`
+- **Description**: Update course information
+- **Path Parameter**: `id` (MongoDB ObjectId)
+- **Request Body**: Course fields to update
+- **Response**: Updated Course object
+
+### 6. Delete Course
+- **Endpoint**: `DELETE /courses/{id}`
+- **Description**: Delete a course
+- **Path Parameter**: `id` (MongoDB ObjectId)
+- **Response**: Success message
+
+## Enrollment Endpoints
+
+### 1. Enroll Student in Course
+- **Endpoint**: `POST /enrollments/enroll`
+- **Description**: Enroll a student in a course
+- **Request Body**:
+```json
+{
+  "registrationNumber": "STU001",
+  "courseId": "ObjectId_of_course"
+}
+```
+- **Response**: EnrollmentResponse with enrollment details
+- **Error**: 400 if course is full, 404 if student/course not found
+
+### 2. Drop Course
+- **Endpoint**: `POST /enrollments/drop/{registrationNumber}/{courseId}`
+- **Description**: Remove student from a course
+- **Path Parameters**: 
+  - `registrationNumber`: Student registration number
+  - `courseId`: MongoDB ObjectId of course
+- **Response**: EnrollmentResponse with updated status
+- **Error**: 404 if enrollment not found
+
+### 3. Get Student Enrollments
+- **Endpoint**: `GET /enrollments/student/{registrationNumber}`
+- **Description**: Get all enrollments for a specific student
+- **Path Parameter**: `registrationNumber` (Student's registration number)
+- **Response**: Array of EnrollmentResponse objects
+
+### 4. Get Course Enrollments
+- **Endpoint**: `GET /enrollments/course/{courseId}`
+- **Description**: Get all students enrolled in a specific course
+- **Path Parameter**: `courseId` (MongoDB ObjectId)
+- **Response**: Array of EnrollmentResponse objects
+
+## Models
+
+### Student
+```json
+{
+  "id": "ObjectId",
+  "registrationNumber": "STU001",
+  "studentName": "John Doe",
+  "email": "john@example.com",
+  "phone": "9876543210"
+}
+```
+
+### Course
+```json
+{
+  "id": "ObjectId",
+  "courseCode": "CS101",
+  "courseName": "Introduction to Computer Science",
+  "capacity": 30,
+  "availableSeats": 25,
+  "instructor": "Dr. Smith"
+}
+```
+
+### Enrollment
+```json
+{
+  "id": "ObjectId",
+  "registrationNumber": "STU001",
+  "courseId": "ObjectId",
+  "enrollmentDate": "2024-02-28T10:30:00",
+  "status": "ACTIVE" // ACTIVE, COMPLETED, DROPPED
+}
+```

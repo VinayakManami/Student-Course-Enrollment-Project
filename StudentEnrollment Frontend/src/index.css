@@ -1,0 +1,131 @@
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --accent-teal: #17a2b8;
+  --accent-light-teal: #20c997;
+  --light-bg: #f8f9fa;
+  --dark-primary: #2d3748;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--light-bg);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+.flex-grow-1 {
+  flex: 1;
+}
+
+/* Navbar styling */
+.navbar-gradient {
+  background: var(--primary-gradient) !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.navbar-gradient .navbar-brand {
+  color: #fff !important;
+  font-size: 1.5rem;
+}
+
+.navbar-gradient .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  transition: all 0.3s ease;
+  margin: 0 8px;
+}
+
+.navbar-gradient .nav-link:hover {
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+/* Footer styling */
+.footer-gradient {
+  background: var(--primary-gradient) !important;
+  box-shadow: 0 -4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.footer-gradient {
+  color: #fff;
+}
+
+/* Card styling */
+.card {
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-primary-gradient {
+  background: var(--primary-gradient) !important;
+  color: #fff;
+  border: none;
+}
+
+.card-secondary-gradient {
+  background: var(--secondary-gradient) !important;
+  color: #fff;
+  border: none;
+}
+
+.card-teal {
+  background: var(--accent-teal) !important;
+  color: #fff;
+  border: none;
+}
+
+.card-light-teal {
+  background: var(--accent-light-teal) !important;
+  color: #fff;
+  border: none;
+}
+
+/* Button styling */
+.btn-primary-gradient {
+  background: var(--primary-gradient) !important;
+  border: none;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-primary-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary-gradient:focus {
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.5) !important;
+}
+
+/* Table styling */
+.table {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.table thead {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+/* Dashboard container */
+.dashboard-container {
+  padding-top: 2rem;
+}
